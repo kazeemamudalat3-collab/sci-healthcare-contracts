@@ -166,16 +166,13 @@
           "function": {
             "contract_fn": {
               "contract_address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
-              "function_name": "schedule_max_amount",
+              "function_name": "set_settlement_delay",
               "args": [
                 {
                   "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM"
                 },
                 {
-                  "i128": "60000000"
-                },
-                {
-                  "u64": "1700086400"
+                  "u64": "60"
                 }
               ]
             }
@@ -929,19 +926,12 @@
                       "key": {
                         "vec": [
                           {
-                            "symbol": "PendingMaxAmount"
+                            "symbol": "SettlementDelay"
                           }
                         ]
                       },
                       "val": {
-                        "vec": [
-                          {
-                            "i128": "60000000"
-                          },
-                          {
-                            "u64": "1700086400"
-                          }
-                        ]
+                        "u64": "60"
                       }
                     }
                   ]
@@ -1200,5 +1190,38 @@
       }
     ]
   },
-  "events": []
+  "events": [
+    {
+      "event": {
+        "ext": "v0",
+        "contract_id": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+        "type": "contract",
+        "body": {
+          "v0": {
+            "topics": [
+              {
+                "symbol": "settlement_delay_changed"
+              },
+              {
+                "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM"
+              }
+            ],
+            "data": {
+              "map": [
+                {
+                  "key": {
+                    "symbol": "delay"
+                  },
+                  "val": {
+                    "u64": "60"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "failed_call": false
+    }
+  ]
 }

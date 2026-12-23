@@ -51,6 +51,7 @@ Source: `RegistryError` in `contracts/registry/src/types.rs`.
 | 91 | `CategoryDeprecated` | The category has been deprecated and cannot take new providers. | Choose an active category. |
 | 92 | `CategoryExists` | `add_category` was called with a key that already exists. | Update the existing category instead. |
 | 93 | `InvalidExpiryWarningWindow` | The verification expiry warning window is zero. | Pass a positive window in seconds. |
+| 94 | `BatchTooLarge` | `register_providers_batch` received more than `MAX_PROVIDERS_PER_BATCH` providers. | Split the providers into smaller batches. |
 
 ## voucher
 
@@ -106,6 +107,7 @@ Source: `VoucherError` in `contracts/voucher/src/types.rs`.
 | 49 | `CoFunderAlreadySet` | `add_co_funder` was called on a voucher that already has one. | Only one co-funder is supported per voucher. |
 | 50 | `InvalidCoFunderAmount` | A co-funder contribution was zero or negative. | Pass a positive contribution. |
 | 51 | `InvalidCoFunder` | The co-funder is the same address as the funder or the provider. | Co-fund from a different account. |
+| 52 | `SettlementDelayActive` | `settle` was called during the admin-configured hold period after the dispute deadline. | Wait until `dispute_deadline + get_settlement_delay()`. |
 
 ## receipt
 

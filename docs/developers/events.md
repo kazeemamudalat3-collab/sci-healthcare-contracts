@@ -125,8 +125,8 @@ was deployed.
 
 ## registry
 
-`provider_registered` is emitted by `register_provider`; the rest match their
-admin or provider calls.
+`provider_registered` is emitted by `register_provider` and once per entry by
+`register_providers_batch`; the rest match their admin or provider calls.
 
 | Event | Topics (after the name) | Data fields | Emitted by |
 | --- | --- | --- | --- |
@@ -165,6 +165,7 @@ Notes:
 | `voucher_refunded` | `funder: Address` | `voucher_id: u64`, `amount: i128`, `service_code: u32` | `refund`, `resolve_dispute` (funder wins), `resolve_split` with `to_provider == 0` |
 | `voucher_amount_reduced` | `funder: Address` | `voucher_id: u64`, `service_code: u32`, `previous_amount: i128`, `amount: i128`, `refunded: i128` | `reduce_amount` |
 | `dispute_resolved` | `admin: Address` | `voucher_id: u64`, `refunded_funder: bool`, `to_provider: i128`, `fee: i128`, `to_funder: i128` | `resolve_dispute`, `resolve_split` |
+| `settlement_delay_changed` | `admin: Address` | `delay: u64` | `set_settlement_delay` |
 | `attestation_cap_changed` | `admin: Address` | `cap: u32` | `set_attestation_cap` |
 | `admin_proposed` | `admin: Address` | `pending_admin: Address` | `propose_admin` |
 | `admin_changed` | — | `new_admin: Address` | `accept_admin` |
@@ -189,6 +190,11 @@ Notes:
 - `voucher_amount_reduced` is emitted when a funder takes back an overpayment
   before the clinic claims the voucher. `refunded` is
   `previous_amount - amount`, and the voucher keeps the lower `amount`.
+
+The voucher contract also exposes read-only aggregate views for indexer
+reconciliation: `status_aggregates` and `clinic_aggregates` return counts and
+amount totals by status (globally and per clinic) that must agree with the
+projections built from these events.
 
 ## receipt
 
